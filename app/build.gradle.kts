@@ -8,7 +8,10 @@ plugins {
 
 android {
     namespace = "com.myrunningapp"
-    compileSdk = 37
+    // Compose 1.13 (BOM 2026.11.01) requires compiling against API 37.1+.
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     defaultConfig {
         applicationId = "com.myrunningapp"
