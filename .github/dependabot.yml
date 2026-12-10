@@ -14,3 +14,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      # Every github/codeql-action step in a workflow must run the same
+      # version, so bump init and analyze together in one PR.
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
